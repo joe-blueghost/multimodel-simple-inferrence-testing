@@ -67,6 +67,15 @@ export default function App() {
     setBusy(false)
   }
 
+  const handleViewDiff = () => {
+    if (!pr) return
+    setBusy(true)
+    const diffUrl = service().getPullRequestDiffUrl(pr.id, repository)
+    window.open(diffUrl, '_blank')
+    addLog(`Opened diff for PR #${pr.id}`)
+    setBusy(false)
+  }
+
   return (
     <div className="editor">
       <header className="editor-header">
@@ -135,6 +144,9 @@ export default function App() {
             </button>
             <button onClick={handleMergability} disabled={busy || !pr}>
               Get Mergability
+            </button>
+            <button onClick={handleViewDiff} disabled={busy || !pr}>
+              View Diff
             </button>
           </div>
 
