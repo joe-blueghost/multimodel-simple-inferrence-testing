@@ -187,6 +187,7 @@
 }
 
 .actions button {
+.actions .action-link {
   font-family: var(--mono);
   font-size: 12px;
   padding: 6px 13px;
@@ -204,11 +205,19 @@
   color: var(--accent);
 }
 
-.actions button:hover:not(:disabled) {
+.actions .action-link {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.actions button:hover:not(:disabled),
+.actions .action-link:hover:not(.is-disabled) {
   background: var(--code-bg);
 }
 
-.actions button:disabled {
+.actions button:disabled,
+.actions .action-link.is-disabled {
   opacity: 0.35;
   cursor: not-allowed;
 }
