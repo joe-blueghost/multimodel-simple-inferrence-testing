@@ -22,11 +22,16 @@ export class BitBucketProviderAdapter implements RemoteGitProviderAdapter {
       sourceBranch: params.sourceBranch,
       targetBranch: params.targetBranch,
       url: `${this.baseUrl}/${params.repository}/pull-requests/42`,
+      diffUrl: this.getPullRequestDiffUrl(42, params.repository),
     };
   }
 
   async mergePullRequest(params: MergeParams): Promise<void> {
     console.log('BitBucket::mergePullRequest()', params);
+  }
+
+  getPullRequestDiffUrl(pullRequestId: string | number, repository: string): string {
+    return `${this.baseUrl}/${repository}/pull-requests/${pullRequestId}/diff`;
   }
 
   async getPullRequestMergability(

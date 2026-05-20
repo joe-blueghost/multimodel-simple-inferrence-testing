@@ -22,11 +22,16 @@ export class GitHubProviderAdapter implements RemoteGitProviderAdapter {
       sourceBranch: params.sourceBranch,
       targetBranch: params.targetBranch,
       url: `${this.baseUrl}/${params.repository}/pull/42`,
+      diffUrl: this.getPullRequestDiffUrl(42, params.repository),
     };
   }
 
   async mergePullRequest(params: MergeParams): Promise<void> {
     console.log('GitHub::mergePullRequest()', params);
+  }
+
+  getPullRequestDiffUrl(pullRequestId: string | number, repository: string): string {
+    return `${this.baseUrl}/${repository}/pull/${pullRequestId}/changes`;
   }
 
   async getPullRequestMergability(
