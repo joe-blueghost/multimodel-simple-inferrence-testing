@@ -186,7 +186,8 @@
   gap: 8px;
 }
 
-.actions button {
+.actions button,
+.actions .button-link {
   font-family: var(--mono);
   font-size: 12px;
   padding: 6px 13px;
@@ -196,6 +197,8 @@
   color: var(--text-h);
   cursor: pointer;
   transition: background 0.15s;
+  text-decoration: none;
+  line-height: 1.15;
 }
 
 .actions button:first-child {
@@ -204,7 +207,8 @@
   color: var(--accent);
 }
 
-.actions button:hover:not(:disabled) {
+.actions button:hover:not(:disabled),
+.actions .button-link:hover {
   background: var(--code-bg);
 }
 

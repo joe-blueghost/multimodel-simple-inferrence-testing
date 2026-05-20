@@ -12,6 +12,7 @@ export interface PullRequest {
   sourceBranch: string;
   targetBranch: string;
   url: string;
+  diffUrl: string;
 }
 
 export type MergeStrategy = 'merge' | 'squash' | 'rebase';
@@ -37,6 +38,7 @@ export interface RemoteGitProviderAdapter {
   getBaseUrl(): string;
   createPullRequest(params: PullRequestParams): Promise<PullRequest>;
   mergePullRequest(params: MergeParams): Promise<void>;
+  getPullRequestDiffUrl(pullRequestId: string | number, repository: string): string;
   getPullRequestMergability(
     pullRequestId: string | number,
     repository: string,

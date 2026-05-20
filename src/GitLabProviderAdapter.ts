@@ -22,11 +22,16 @@ export class GitLabProviderAdapter implements RemoteGitProviderAdapter {
       sourceBranch: params.sourceBranch,
       targetBranch: params.targetBranch,
       url: `${this.baseUrl}/${params.repository}/-/merge_requests/42`,
+      diffUrl: this.getPullRequestDiffUrl(42, params.repository),
     };
   }
 
   async mergePullRequest(params: MergeParams): Promise<void> {
     console.log('GitLab::mergePullRequest()', params);
+  }
+
+  getPullRequestDiffUrl(pullRequestId: string | number, repository: string): string {
+    return `${this.baseUrl}/${repository}/-/merge_requests/${pullRequestId}/diffs`;
   }
 
   async getPullRequestMergability(

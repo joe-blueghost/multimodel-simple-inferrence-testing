@@ -42,6 +42,10 @@ export class ScmService {
     return this.adapter.mergePullRequest(params);
   }
 
+  getPullRequestDiffUrl(pullRequestId: string | number, repository: string): string {
+    return this.adapter.getPullRequestDiffUrl(pullRequestId, repository);
+  }
+
   async getPullRequestMergability(
     pullRequestId: string | number,
     repository: string,
