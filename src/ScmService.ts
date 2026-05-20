@@ -5,6 +5,12 @@ import type {
   MergeParams,
   PullRequestMergability,
 } from './remoteGitProvider';
+
+const DIFF_SUFFIX: Record<string, string> = {
+  github: '/changes',
+  gitlab: '/diffs',
+  bitbucket: '/diff',
+};
 import { GitHubProviderAdapter } from './GitHubProviderAdapter';
 import { GitLabProviderAdapter } from './GitLabProviderAdapter';
 import { BitBucketProviderAdapter } from './BitBucketProviderAdapter';
@@ -47,5 +53,9 @@ export class ScmService {
     repository: string,
   ): Promise<PullRequestMergability> {
     return this.adapter.getPullRequestMergability(pullRequestId, repository);
+  }
+
+  getDiffUrl(pr: PullRequest): string {
+    return `${pr.url}${DIFF_SUFFIX[this.providerKey]}`;
   }
 }
