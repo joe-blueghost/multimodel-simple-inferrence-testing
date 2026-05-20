@@ -41,4 +41,8 @@ export interface RemoteGitProviderAdapter {
     pullRequestId: string | number,
     repository: string,
   ): Promise<PullRequestMergability>;
+  getPullRequestDiffUrl(params: {
+    pullRequestId: string | number;
+    repository: string;
+  }): string;
 }
