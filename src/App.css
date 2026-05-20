@@ -186,7 +186,8 @@
   gap: 8px;
 }
 
-.actions button {
+.actions button,
+.actions a.button {
   font-family: var(--mono);
   font-size: 12px;
   padding: 6px 13px;
@@ -196,6 +197,7 @@
   color: var(--text-h);
   cursor: pointer;
   transition: background 0.15s;
+  text-decoration: none;
 }
 
 .actions button:first-child {
@@ -204,13 +206,16 @@
   color: var(--accent);
 }
 
-.actions button:hover:not(:disabled) {
+.actions button:hover:not(:disabled),
+.actions a.button:not([aria-disabled='true']):hover {
   background: var(--code-bg);
 }
 
-.actions button:disabled {
+.actions button:disabled,
+.actions a.button[aria-disabled='true'] {
   opacity: 0.35;
   cursor: not-allowed;
+  pointer-events: none;
 }
 
 /* PR info */

@@ -36,4 +36,8 @@ export class GitLabProviderAdapter implements RemoteGitProviderAdapter {
     console.log('GitLab::getPullRequestMergability()', pullRequestId, repository);
     return { status: 'mergeable' };
   }
+
+  getDiffUrl(pullRequestId: string | number, repository: string): string {
+    return `${this.baseUrl}/${repository}/-/merge_requests/${pullRequestId}/diffs`;
+  }
 }
