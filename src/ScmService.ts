@@ -48,4 +48,11 @@ export class ScmService {
   ): Promise<PullRequestMergability> {
     return this.adapter.getPullRequestMergability(pullRequestId, repository);
   }
+
+  getPullRequestDiffUrl(
+    pullRequestId: string | number,
+    repository: string,
+  ): string {
+    return this.adapter.getPullRequestDiffUrl(pullRequestId, repository);
+  }
 }
