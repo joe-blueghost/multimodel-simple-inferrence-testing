@@ -136,6 +136,20 @@ export default function App() {
             <button onClick={handleMergability} disabled={busy || !pr}>
               Get Mergability
             </button>
+            {pr ? (
+              <a
+                className="diff-link"
+                href={service().getDiffUrl(pr)}
+                target="_blank"
+                rel="noreferrer"
+              >
+                View Diff
+              </a>
+            ) : (
+              <a className="diff-link" aria-disabled="true" tabIndex={-1}>
+                View Diff
+              </a>
+            )}
           </div>
 
           {pr && (

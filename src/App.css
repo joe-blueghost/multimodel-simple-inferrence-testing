@@ -213,6 +213,31 @@
   cursor: not-allowed;
 }
 
+a.diff-link {
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 6px 13px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--social-bg);
+  color: var(--text-h);
+  cursor: pointer;
+  transition: background 0.15s;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+a.diff-link:hover:not([aria-disabled]) {
+  background: var(--code-bg);
+}
+
+a.diff-link[aria-disabled] {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
 /* PR info */
 
 .pr-info {
