@@ -36,4 +36,11 @@ export class BitBucketProviderAdapter implements RemoteGitProviderAdapter {
     console.log('BitBucket::getPullRequestMergability()', pullRequestId, repository);
     return { status: 'mergeable' };
   }
+
+  getPullRequestDiffUrl(params: {
+    pullRequestId: string | number;
+    repository: string;
+  }): string {
+    return `${this.baseUrl}/${params.repository}/pull-requests/${params.pullRequestId}/diff`;
+  }
 }
