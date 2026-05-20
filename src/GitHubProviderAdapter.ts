@@ -22,6 +22,7 @@ export class GitHubProviderAdapter implements RemoteGitProviderAdapter {
       sourceBranch: params.sourceBranch,
       targetBranch: params.targetBranch,
       url: `${this.baseUrl}/${params.repository}/pull/42`,
+      diffUrl: `${this.baseUrl}/${params.repository}/pull/42/changes`,
     };
   }
 

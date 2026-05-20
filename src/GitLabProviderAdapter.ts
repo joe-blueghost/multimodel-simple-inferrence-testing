@@ -22,6 +22,7 @@ export class GitLabProviderAdapter implements RemoteGitProviderAdapter {
       sourceBranch: params.sourceBranch,
       targetBranch: params.targetBranch,
       url: `${this.baseUrl}/${params.repository}/-/merge_requests/42`,
+      diffUrl: `${this.baseUrl}/${params.repository}/-/merge_requests/42/diffs`,
     };
   }
 

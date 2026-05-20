@@ -12,6 +12,7 @@ export interface PullRequest {
   sourceBranch: string;
   targetBranch: string;
   url: string;
+  diffUrl: string;
 }
 
 export type MergeStrategy = 'merge' | 'squash' | 'rebase';
