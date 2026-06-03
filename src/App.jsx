@@ -16,6 +16,19 @@ const DEFAULT_URLS = {
   bitbucket: 'https://bitbucket.org',
 }
 
+const getPullRequestDiffUrl = (providerKey, repository, pullRequestId) => {
+  switch (providerKey) {
+    case 'github':
+      return `https://github.com/${repository}/pull/${pullRequestId}/changes`
+    case 'gitlab':
+      return `https://gitlab.com/${repository}/-/merge_requests/${pullRequestId}/diffs`
+    case 'bitbucket':
+      return `https://bitbucket.org/${repository}/pull-requests/${pullRequestId}/diff`
+    default:
+      return null
+  }
+}
+
 export default function App() {
   const [provider, setProvider] = useState('github')
   const [baseUrl, setBaseUrl] = useState(DEFAULT_URLS.github)
@@ -66,6 +79,8 @@ export default function App() {
     addLog(`Mergability: ${result.status}${result.reason ? ` — ${result.reason}` : ''}`)
     setBusy(false)
   }
+
+  const diffUrl = pr ? getPullRequestDiffUrl(provider, repository, pr.id) : null
 
   return (
     <div className="editor">
@@ -136,6 +151,18 @@ export default function App() {
             <button onClick={handleMergability} disabled={busy || !pr}>
               Get Mergability
             </button>
+            <a
+              className={`action-link${!diffUrl ? ' is-disabled' : ''}`}
+              href={diffUrl ?? '#'}
+              target="_blank"
+              rel="noreferrer"
+              onClick={(e) => {
+                if (!diffUrl || busy) e.preventDefault()
+              }}
+              aria-disabled={!diffUrl || busy}
+            >
+              View Diff
+            </a>
           </div>
 
           {pr && (
