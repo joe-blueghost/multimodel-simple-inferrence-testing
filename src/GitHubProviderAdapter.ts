@@ -36,4 +36,9 @@ export class GitHubProviderAdapter implements RemoteGitProviderAdapter {
     console.log('GitHub::getPullRequestMergability()', pullRequestId, repository);
     return { status: 'mergeable' };
   }
+
+  getPullRequestDiffUrl(pullRequestId: string | number, repository: string): string {
+    console.log('GitHub::getPullRequestDiffUrl()', pullRequestId, repository);
+    return `${this.baseUrl}/${repository}/pull/${pullRequestId}/changes`;
+  }
 }
