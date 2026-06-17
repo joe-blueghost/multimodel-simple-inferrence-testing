@@ -67,6 +67,10 @@ export default function App() {
     setBusy(false)
   }
 
+  const handleViewDiff = () => {
+    if (pr?.diffUrl) window.open(pr.diffUrl, '_blank')
+  }
+
   return (
     <div className="editor">
       <header className="editor-header">
@@ -135,6 +139,9 @@ export default function App() {
             </button>
             <button onClick={handleMergability} disabled={busy || !pr}>
               Get Mergability
+            </button>
+            <button onClick={handleViewDiff} disabled={busy || !pr}>
+              View Diff
             </button>
           </div>
 

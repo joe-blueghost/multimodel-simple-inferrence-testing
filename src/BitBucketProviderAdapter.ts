@@ -22,6 +22,7 @@ export class BitBucketProviderAdapter implements RemoteGitProviderAdapter {
       sourceBranch: params.sourceBranch,
       targetBranch: params.targetBranch,
       url: `${this.baseUrl}/${params.repository}/pull-requests/42`,
+      diffUrl: `${this.baseUrl}/${params.repository}/pull-requests/42/diff`,
     };
   }
 
