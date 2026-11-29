@@ -14,6 +14,10 @@ export class GitHubProviderAdapter implements RemoteGitProviderAdapter {
     return this.baseUrl;
   }
 
+  getDiffUrl(pullRequestId: string | number, repository: string): string {
+    return `${this.baseUrl}/${repository}/pull/${pullRequestId}/changes`;
+  }
+
   async createPullRequest(params: PullRequestParams): Promise<PullRequest> {
     console.log('GitHub::createPullRequest()', params);
     return {

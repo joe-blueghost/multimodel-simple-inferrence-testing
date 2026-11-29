@@ -14,6 +14,10 @@ export class GitLabProviderAdapter implements RemoteGitProviderAdapter {
     return this.baseUrl;
   }
 
+  getDiffUrl(pullRequestId: string | number, repository: string): string {
+    return `${this.baseUrl}/${repository}/-/merge_requests/${pullRequestId}/diffs`;
+  }
+
   async createPullRequest(params: PullRequestParams): Promise<PullRequest> {
     console.log('GitLab::createPullRequest()', params);
     return {

@@ -34,6 +34,10 @@ export class ScmService {
     return this.adapter.getBaseUrl();
   }
 
+  getDiffUrl(pullRequestId: string | number, repository: string): string {
+    return this.adapter.getDiffUrl(pullRequestId, repository);
+  }
+
   async createPullRequest(params: PullRequestParams): Promise<PullRequest> {
     return this.adapter.createPullRequest(params);
   }

@@ -14,6 +14,10 @@ export class BitBucketProviderAdapter implements RemoteGitProviderAdapter {
     return this.baseUrl;
   }
 
+  getDiffUrl(pullRequestId: string | number, repository: string): string {
+    return `${this.baseUrl}/${repository}/pull-requests/${pullRequestId}/diff`;
+  }
+
   async createPullRequest(params: PullRequestParams): Promise<PullRequest> {
     console.log('BitBucket::createPullRequest()', params);
     return {
